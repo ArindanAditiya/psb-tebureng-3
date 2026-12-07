@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Pesantren Tebuireng 3 — Shared Stylesheet (TALL Stack Ready)
+   ========================================================================== */
+
+[x-cloak] {
+  display: none !important;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #FAF7F0;
+  color: #263029;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6C9A5;
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   FilePond Custom Circular Sand Theme (Images Only)
+   Matches the #EFEAD8 circular upload dropzones in the mockups
+   ========================================================================== */
+.pond-circle-wrapper {
+  width: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pond-circle-wrapper .filepond--root {
+  width: 168px;
+  height: 168px;
+  margin-bottom: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.pond-circle-wrapper .filepond--panel-root {
+  background-color: #EFEAD8;
+  border-radius: 9999px;
+  border: 1.5px dashed transparent;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.pond-circle-wrapper .filepond--root:hover .filepond--panel-root {
+  border-color: #C4A462;
+  background-color: #E8E1CA;
+}
+
+.pond-circle-wrapper .filepond--drop-label {
+  min-height: 168px !important;
+  height: 168px !important;
+  padding: 0 18px;
+  color: #263029;
+  cursor: pointer;
+}
+
+.pond-circle-wrapper .filepond--drop-label label {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #263029;
+  cursor: pointer;
+}
+
+.pond-circle-wrapper .filepond--list-scroller {
+  margin-top: 0 !important;
+  transform: none !important;
+}
+
+.pond-circle-wrapper .filepond--list {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.pond-circle-wrapper .filepond--item {
+  width: 168px !important;
+  height: 168px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.pond-circle-wrapper .filepond--item-panel {
+  border-radius: 9999px !important;
+  background-color: #143D23;
+}
+
+.pond-circle-wrapper .filepond--image-preview-wrapper {
+  border-radius: 9999px !important;
+}
+
+.pond-circle-wrapper .filepond--image-preview-overlay-idle,
+.pond-circle-wrapper .filepond--image-preview-overlay-success {
+  color: rgba(20, 61, 35, 0.72);
+}
+
+.pond-circle-wrapper .filepond--file-info {
+  display: none;
+}
+
+.pond-circle-wrapper .filepond--file-action-button {
+  background-color: rgba(20, 61, 35, 0.85);
+  color: #FAF7F0;
+}
+
+.pond-circle-wrapper .filepond--credits {
+  display: none !important;
+}

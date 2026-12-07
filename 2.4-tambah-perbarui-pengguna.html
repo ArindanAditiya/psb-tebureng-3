@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tambah / Perbarui Pengguna — Super Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body class="bg-cream text-ink min-h-screen flex" x-data="penggunaFormPage">
+
+  <!-- Compact Sidebar -->
+  <aside class="hidden md:flex w-24 shrink-0 bg-forest text-white flex-col items-center py-6">
+    <a href="/2.2-dashboard-super-admin.html" aria-label="Dashboard Super Admin" class="mb-12 text-gold hover:opacity-80">
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+        <rect x="4" y="4" width="6" height="6" rx="1" />
+        <rect x="14" y="4" width="6" height="6" rx="1" />
+        <rect x="4" y="14" width="6" height="6" rx="1" />
+        <rect x="14" y="14" width="6" height="6" rx="1" />
+      </svg>
+    </a>
+    <nav class="flex flex-col items-center gap-6">
+      <a href="/2.2-dashboard-super-admin.html" aria-label="Beranda" class="w-12 h-12 rounded-md flex items-center justify-center text-gold hover:bg-forest-dark transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+      </a>
+      <a href="/2.3-kelola-pengguna.html" aria-label="Kelola pengguna" class="w-12 h-12 rounded-md border border-gold/80 flex items-center justify-center text-gold">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="8" r="3.5" />
+          <path stroke-linecap="round" d="M5 20a7 7 0 0114 0" />
+        </svg>
+      </a>
+      <a href="/2.6-kelola-informasi-pendaftaran.html" aria-label="Kelola informasi" class="w-12 h-12 rounded-md flex items-center justify-center text-gold hover:bg-forest-dark transition text-lg font-medium">i</a>
+      <a href="/2.9-kelola-biaya-pendaftaran.html" aria-label="Kelola biaya" class="w-12 h-12 rounded-md flex items-center justify-center text-gold hover:bg-forest-dark transition text-lg font-medium">$</a>
+    </nav>
+  </aside>
+
+  <!-- Mobile Drawer -->
+  <div x-show="mobileSidebarOpen" x-cloak class="fixed inset-0 z-50 md:hidden flex">
+    <div @click="mobileSidebarOpen = false" class="fixed inset-0 bg-black/50"></div>
+    <aside class="relative z-10 w-64 bg-forest text-white flex flex-col px-4 py-6">
+      <div class="flex items-center justify-between px-2 mb-6">
+        <span class="text-sm font-bold text-gold">Super Admin</span>
+        <button type="button" @click="mobileSidebarOpen = false" aria-label="Tutup menu" class="p-1 text-white/80">&times;</button>
+      </div>
+      <nav class="space-y-2 text-xs">
+        <a href="/2.2-dashboard-super-admin.html" class="block px-4 py-3 rounded-md hover:bg-forest-dark">Beranda</a>
+        <a href="/2.3-kelola-pengguna.html" class="block px-4 py-3 rounded-md border border-gold/80 font-semibold">Kelola pengguna</a>
+        <a href="/2.6-kelola-informasi-pendaftaran.html" class="block px-4 py-3 rounded-md hover:bg-forest-dark">Informasi pendaftaran</a>
+        <a href="/2.9-kelola-biaya-pendaftaran.html" class="block px-4 py-3 rounded-md hover:bg-forest-dark">Biaya pendaftaran</a>
+      </nav>
+    </aside>
+  </div>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="px-6 sm:px-10 lg:px-14 pt-6 pb-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <button type="button" @click="mobileSidebarOpen = true" aria-label="Buka navigasi" class="md:hidden p-2 rounded-md border border-gold-border text-forest">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="/2.3-kelola-pengguna.html" aria-label="Kembali ke kelola pengguna" class="text-gold hover:text-forest">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="8" r="3.5" />
+            <path stroke-linecap="round" d="M5 20a7 7 0 0114 0" />
+          </svg>
+        </a>
+        <h1 class="text-xl sm:text-2xl font-bold text-forest tracking-tight">Kelola user - create/update</h1>
+      </div>
+      <a href="/2.1-login-admin.html" aria-label="Keluar" class="p-2 text-gold hover:text-forest transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
+        </svg>
+      </a>
+    </header>
+
+    <main class="flex-1 px-6 sm:px-10 lg:px-14 py-8">
+      <form @submit.prevent="submit()" class="max-w-lg mx-auto space-y-4">
+        <div x-show="error" x-cloak class="px-4 py-3 rounded-md bg-red-50 border border-red-300 text-xs font-medium text-red-800" x-text="error"></div>
+
+        <div>
+          <label for="nama" class="block text-xs font-medium text-ink mb-1.5">Nama</label>
+          <input id="nama" name="nama" type="text" x-model="form.nama" placeholder="Masukkan nama lengkap"
+                 class="w-full px-4 py-3 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest" />
+        </div>
+
+        <div>
+          <label for="username" class="block text-xs font-medium text-ink mb-1.5">Username</label>
+          <input id="username" name="username" type="text" x-model="form.username" placeholder="Contoh: budi.admin"
+                 class="w-full px-4 py-3 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest" />
+        </div>
+
+        <div>
+          <label for="whatsapp" class="block text-xs font-medium text-ink mb-1.5">Nomor WhatsApp</label>
+          <input id="whatsapp" name="whatsapp" type="tel" x-model="form.whatsapp" placeholder="08xxxxxxxxxx"
+                 class="w-full px-4 py-3 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest" />
+        </div>
+
+        <div>
+          <label for="role" class="block text-xs font-medium text-ink mb-1.5">Role</label>
+          <div class="relative">
+            <select id="role" name="role" x-model="form.role"
+                    class="w-full appearance-none px-4 py-3 pr-10 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest">
+              <option value="Admin Pembayaran">Admin Pembayaran</option>
+              <option value="Super Admin">Super Admin</option>
+              <option value="Admin Pendaftaran">Admin Pendaftaran</option>
+            </select>
+            <svg class="w-4 h-4 text-gold pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <label for="password" class="block text-xs font-medium text-ink mb-1.5">Password</label>
+          <div class="relative">
+            <input id="password" name="password" :type="showPass ? 'text' : 'password'" x-model="form.password"
+                   :placeholder="editId ? 'Kosongkan jika tidak mengubah password' : 'Minimal 4 karakter'"
+                   class="w-full pl-4 pr-10 py-3 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest" />
+            <button type="button" @click="showPass = !showPass" aria-label="Tampilkan password"
+                    class="absolute inset-y-0 right-3.5 flex items-center text-gold hover:text-forest">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="password_confirm" class="block text-xs font-medium text-ink mb-1.5">Ulangi password</label>
+          <div class="relative">
+            <input id="password_confirm" name="password_confirmation" :type="showConfirm ? 'text' : 'password'" x-model="form.passwordConfirmation"
+                   :placeholder="editId ? 'Ulangi password baru' : 'Ulangi password'"
+                   class="w-full pl-4 pr-10 py-3 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest" />
+            <button type="button" @click="showConfirm = !showConfirm" aria-label="Tampilkan konfirmasi password"
+                    class="absolute inset-y-0 right-3.5 flex items-center text-gold hover:text-forest">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-3">
+          <button type="submit"
+                  class="inline-flex items-center gap-4 px-5 py-3 rounded-md bg-forest text-white text-xs font-semibold hover:bg-forest-dark transition">
+            <span>Tambahkan / update</span>
+            <svg class="w-3.5 h-3.5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+</body>
+</html>

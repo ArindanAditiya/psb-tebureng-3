@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin Pendaftaran — Pesantren Tebuireng 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body class="bg-cream text-ink min-h-screen flex" x-data="adminPendaftaranDashboard">
+
+  <!-- Expanded Sidebar -->
+  <aside class="hidden md:flex w-64 shrink-0 bg-forest text-white flex-col px-4 py-6">
+    <a href="/4.1-dashboard-admin-pendaftaran.html" class="flex items-center gap-3 px-3 mb-10">
+      <img src="/assets/images/logo-tebuireng-3.svg" alt="Logo Pesantren Tebuireng 3" class="w-9 h-9 object-contain" />
+      <div class="leading-tight">
+        <span class="block text-[9px] tracking-[0.14em] uppercase text-white/80 font-medium">PESANTREN</span>
+        <span class="block text-sm font-bold tracking-tight">Tebuireng 3</span>
+      </div>
+    </a>
+
+    <nav class="space-y-4">
+      <a href="/4.1-dashboard-admin-pendaftaran.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-md border border-gold/80 text-white text-xs font-semibold">
+        <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+        <span>Beranda</span>
+      </a>
+
+      <a href="/4.2-data-pendaftaran-awal.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-md text-white/90 hover:bg-forest-dark text-xs font-medium transition">
+        <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
+        <span>Pendaftaran awal</span>
+      </a>
+
+      <a href="/4.4-pelaksanaan-tes-seleksi.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-md text-white/90 hover:bg-forest-dark text-xs font-medium transition">
+        <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span>Tes seleksi</span>
+      </a>
+
+      <a href="/4.6-data-pendaftaran-ulang.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-md text-white/90 hover:bg-forest-dark text-xs font-medium transition">
+        <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
+        <span>Pendaftaran ulang</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Mobile Drawer -->
+  <div x-show="mobileSidebarOpen" x-cloak class="fixed inset-0 z-50 md:hidden flex">
+    <div @click="mobileSidebarOpen = false" class="fixed inset-0 bg-black/50"></div>
+    <aside class="relative z-10 w-64 bg-forest text-white flex flex-col px-4 py-6">
+      <div class="flex items-center justify-between px-2 mb-8">
+        <span class="text-sm font-bold text-gold">Admin Pendaftaran</span>
+        <button type="button" @click="mobileSidebarOpen = false" aria-label="Tutup menu" class="p-1 text-white/80">&times;</button>
+      </div>
+      <nav class="space-y-2 text-xs">
+        <a href="/4.1-dashboard-admin-pendaftaran.html" class="block px-4 py-3 rounded-md border border-gold/80 font-semibold">Beranda</a>
+        <a href="/4.2-data-pendaftaran-awal.html" class="block px-4 py-3 rounded-md hover:bg-forest-dark">Pendaftaran awal</a>
+        <a href="/4.4-pelaksanaan-tes-seleksi.html" class="block px-4 py-3 rounded-md hover:bg-forest-dark">Tes seleksi</a>
+        <a href="/4.6-data-pendaftaran-ulang.html" class="block px-4 py-3 rounded-md hover:bg-forest-dark">Pendaftaran ulang</a>
+      </nav>
+    </aside>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="px-6 sm:px-10 lg:px-14 pt-6 pb-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <button type="button" @click="mobileSidebarOpen = true" aria-label="Buka navigasi" class="md:hidden p-2 rounded-md border border-gold-border text-forest">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <svg class="w-6 h-6 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+        <h1 class="text-xl sm:text-2xl font-bold text-forest tracking-tight truncate">Selamat Datang Admin Pendaftaran</h1>
+      </div>
+
+      <a href="/2.1-login-admin.html" aria-label="Keluar" class="p-2 text-gold hover:text-forest transition shrink-0">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
+        </svg>
+      </a>
+    </header>
+
+    <main class="flex-1 px-6 sm:px-10 lg:px-14 py-8">
+      <!-- 3 Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-xl mb-10">
+        <div>
+          <p class="text-sm font-medium text-ink mb-2.5">Pendaftaran awal</p>
+          <div class="aspect-square rounded-md border border-gold-border bg-sand/70 flex items-center justify-center">
+            <span class="text-4xl font-bold text-forest tabular-nums" x-text="stats.pendaftaranAwal">0</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-ink mb-2.5">Pendaftaran ulang</p>
+          <div class="aspect-square rounded-md border border-gold-border bg-sand/70 flex items-center justify-center">
+            <span class="text-4xl font-bold text-forest tabular-nums" x-text="stats.pendaftaranUlang">0</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-ink mb-2.5">Pelaksanaan tes</p>
+          <div class="aspect-square rounded-md border border-gold-border bg-sand/70 flex items-center justify-center">
+            <span class="text-4xl font-bold text-forest tabular-nums" x-text="stats.pelaksanaanTes">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aksi cepat -->
+      <section class="max-w-xs">
+        <h2 class="text-base font-bold text-forest mb-4">Aksi cepat</h2>
+        <div class="space-y-2.5">
+          <a href="/4.3-kelola-pendaftaran-awal.html"
+             class="flex items-center gap-3 px-4 py-2.5 rounded-md bg-sand/80 border border-gold-border text-xs font-semibold text-ink hover:border-forest transition">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+            </svg>
+            <span>Tambah pendaftar awal</span>
+          </a>
+          <a href="/4.2-data-pendaftaran-awal.html"
+             class="flex items-center gap-3 px-4 py-2.5 rounded-md bg-sand/80 border border-gold-border text-xs font-semibold text-ink hover:border-forest transition">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+            </svg>
+            <span>Pendaftaran awal</span>
+          </a>
+          <a href="/4.6-data-pendaftaran-ulang.html"
+             class="flex items-center gap-3 px-4 py-2.5 rounded-md bg-sand/80 border border-gold-border text-xs font-semibold text-ink hover:border-forest transition">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Pendaftaran ulang</span>
+          </a>
+          <a href="/4.4-pelaksanaan-tes-seleksi.html"
+             class="flex items-center gap-3 px-4 py-2.5 rounded-md bg-sand/80 border border-gold-border text-xs font-semibold text-ink hover:border-forest transition">
+            <svg class="w-4 h-4 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Tes seleksi</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>

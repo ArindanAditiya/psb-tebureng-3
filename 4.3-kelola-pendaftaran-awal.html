@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Pendaftaran Awal — Admin Pendaftaran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body class="bg-cream text-ink min-h-screen flex" x-data="pendaftaranAwalFormPage">
+
+  <!-- Compact Sidebar -->
+  <aside class="hidden md:flex w-24 shrink-0 bg-forest text-white flex-col items-center py-6">
+    <a href="/4.1-dashboard-admin-pendaftaran.html" aria-label="Dashboard Admin Pendaftaran" class="mb-12">
+      <img src="/assets/images/logo-tebuireng-3.svg" alt="Logo Pesantren Tebuireng 3" class="w-9 h-9 object-contain" />
+    </a>
+    <nav class="flex flex-col items-center gap-6">
+      <a href="/4.1-dashboard-admin-pendaftaran.html" aria-label="Beranda" class="w-12 h-12 rounded-md flex items-center justify-center text-gold hover:bg-forest-dark transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+      </a>
+      <a href="/4.2-data-pendaftaran-awal.html" aria-label="Pendaftaran awal" class="w-12 h-12 rounded-md border border-gold/80 flex items-center justify-center text-gold">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
+      </a>
+      <a href="/4.4-pelaksanaan-tes-seleksi.html" aria-label="Tes seleksi" class="w-12 h-12 rounded-md flex items-center justify-center text-gold hover:bg-forest-dark transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </a>
+      <a href="/4.6-data-pendaftaran-ulang.html" aria-label="Pendaftaran ulang" class="w-12 h-12 rounded-md flex items-center justify-center text-gold hover:bg-forest-dark transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Mobile Drawer -->
+  <div x-show="mobileSidebarOpen" x-cloak class="fixed inset-0 z-50 md:hidden flex">
+    <div @click="mobileSidebarOpen = false" class="fixed inset-0 bg-black/50"></div>
+    <aside class="relative z-10 w-64 bg-forest text-white flex flex-col px-4 py-6">
+      <div class="flex items-center justify-between px-2 mb-6">
+        <span class="text-sm font-bold text-gold">Admin Pendaftaran</span>
+        <button type="button" @click="mobileSidebarOpen = false" aria-label="Tutup menu" class="p-1 text-white/80">&times;</button>
+      </div>
+      <nav class="space-y-2 text-xs">
+        <a href="/4.1-dashboard-admin-pendaftaran.html" class="block px-4 py-3 rounded-md hover:bg-forest-dark">Beranda</a>
+        <a href="/4.2-data-pendaftaran-awal.html" class="block px-4 py-3 rounded-md border border-gold/80 font-semibold">Pendaftaran awal</a>
+        <a href="/4.4-pelaksanaan-tes-seleksi.html" class="block px-4 py-3 rounded-md hover:bg-forest-dark">Tes seleksi</a>
+        <a href="/4.6-data-pendaftaran-ulang.html" class="block px-4 py-3 rounded-md hover:bg-forest-dark">Pendaftaran ulang</a>
+      </nav>
+    </aside>
+  </div>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="px-6 sm:px-10 lg:px-14 pt-6 pb-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <button type="button" @click="mobileSidebarOpen = true" aria-label="Buka navigasi" class="md:hidden p-2 rounded-md border border-gold-border text-forest">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <svg class="w-6 h-6 text-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+        </svg>
+        <h1 class="text-xl sm:text-2xl font-bold text-forest tracking-tight">Kelola pendaftaran awal &ndash; CRUD pendaftaran</h1>
+      </div>
+      <a href="/2.1-login-admin.html" aria-label="Keluar" class="p-2 text-gold hover:text-forest transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
+        </svg>
+      </a>
+    </header>
+
+    <main class="flex-1 px-6 sm:px-10 lg:px-16 py-6">
+      <form @submit.prevent="submit()" class="max-w-4xl space-y-10">
+        <div x-show="error" x-cloak class="px-4 py-3 rounded-md bg-red-50 border border-red-200 text-xs text-red-700" x-text="error"></div>
+
+        <!-- Wali Santri -->
+        <section class="max-w-lg">
+          <div class="flex items-center gap-4 mb-4">
+            <h2 class="text-2xl font-bold text-forest tracking-tight">Wali santri</h2>
+            <div class="flex items-center gap-2.5 text-gold">
+              <button type="button" @click="readOnly = true" aria-label="Mode lihat" class="hover:text-forest">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                  <circle cx="12" cy="12" r="2.5" />
+                </svg>
+              </button>
+              <button type="button" @click="readOnly = false" aria-label="Mode edit" class="hover:text-forest">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </button>
+              <button type="button" @click="removeCurrent()" aria-label="Hapus pendaftar" class="hover:text-red-700">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6h12z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="nama_wali" class="block text-xs font-medium text-ink mb-1.5">Nama wali</label>
+              <input id="nama_wali" name="nama_wali" type="text" x-model="form.namaWali" :disabled="readOnly"
+                     class="w-full px-4 py-3 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest disabled:bg-sand/50" />
+            </div>
+            <div>
+              <label for="no_wa" class="block text-xs font-medium text-ink mb-1.5">Nomor WhatsApp</label>
+              <input id="no_wa" name="no_whatsapp" type="tel" x-model="form.noWhatsapp" :disabled="readOnly"
+                     class="w-full px-4 py-3 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest disabled:bg-sand/50" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Santri -->
+        <section>
+          <h2 class="text-2xl font-bold text-forest tracking-tight mb-4">Santri</h2>
+          <div class="grid md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-7 max-w-lg space-y-4">
+              <div>
+                <label for="nama_santri" class="block text-xs font-medium text-ink mb-1.5">Nama santri</label>
+                <input id="nama_santri" name="nama_santri" type="text" x-model="form.namaSantri" :disabled="readOnly"
+                       class="w-full px-4 py-3 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest disabled:bg-sand/50" />
+              </div>
+              <div>
+                <label for="tanggal_lahir" class="block text-xs font-medium text-ink mb-1.5">Tanggal lahir</label>
+                <input id="tanggal_lahir" name="tanggal_lahir" type="date" x-model="form.tanggalLahir" :disabled="readOnly"
+                       class="w-full px-4 py-3 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest disabled:bg-sand/50" />
+              </div>
+              <div>
+                <label for="unit_pendidikan" class="block text-xs font-medium text-ink mb-1.5">Unit pendidikan yang dipilih</label>
+                <div class="relative">
+                  <select id="unit_pendidikan" name="unit_pendidikan" x-model="form.unitPendidikan" :disabled="readOnly"
+                          class="w-full appearance-none px-4 py-3 pr-10 rounded-md bg-white/80 border border-gold-border text-sm text-ink focus:outline-none focus:border-forest disabled:bg-sand/50">
+                    <option value="SMP">SMP</option>
+                    <option value="SMA">SMA</option>
+                    <option value="MA">MA</option>
+                  </select>
+                  <svg class="w-4 h-4 text-gold pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-4">
+                <button type="submit" x-show="!readOnly"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-forest text-white text-xs font-semibold hover:bg-forest-dark transition">
+                  <svg class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-8H7v8M7 3v5h8" />
+                  </svg>
+                  <span>Simpan informasi</span>
+                </button>
+                <a href="/4.2-data-pendaftaran-awal.html"
+                   class="px-5 py-2.5 rounded-md bg-gold text-forest-dark text-xs font-semibold hover:brightness-95 transition">
+                  Kembali
+                </a>
+              </div>
+            </div>
+
+            <!-- FilePond Pas Foto -->
+            <div class="md:col-span-5 flex flex-col items-start md:items-center pt-4">
+              <div class="pond-circle-wrapper">
+                <input type="file" name="pas_foto" accept="image/png,image/jpeg,image/webp" aria-label="Unggah pas foto santri"
+                       x-init="initPond($el)" />
+                <p class="mt-2.5 text-xs text-ink/80 text-center" x-text="form.pasFotoName || 'Pilih pas foto'"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+
+</body>
+</html>

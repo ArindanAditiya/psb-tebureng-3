@@ -1,0 +1,387 @@
+{
+  "closingAt": "2026-12-14T10:35:08.736Z",
+  "nextIds": {
+    "users": 5,
+    "informasi": 6,
+    "biaya": 5,
+    "pendaftarAwal": 6,
+    "tesSeleksi": 6,
+    "pendaftaranUlang": 6,
+    "riwayatPembayaran": 5
+  },
+  "users": [
+    {
+      "id": 1,
+      "nama": "Ahmad Fauzi",
+      "username": "ahmad.admin",
+      "whatsapp": "081111111111",
+      "role": "super_admin",
+      "passwordHash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 2,
+      "nama": "Muhammad Yusuf",
+      "username": "yusuf.bayar",
+      "whatsapp": "082222222222",
+      "role": "admin_pembayaran",
+      "passwordHash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 3,
+      "nama": "Siti Aminah",
+      "username": "siti.daftar",
+      "whatsapp": "083333333333",
+      "role": "admin_pendaftaran",
+      "passwordHash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 4,
+      "nama": "Lorem Ipsum",
+      "username": "ipsumdolor",
+      "whatsapp": "084444444444",
+      "role": "admin_pembayaran",
+      "passwordHash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    }
+  ],
+  "informasi": [
+    {
+      "id": 1,
+      "judul": "Alur pendaftaran santri baru",
+      "periode": "2025/2026",
+      "jenis": "Panduan pendaftaran",
+      "isiHtml": "<p>Mulai perjalanan pendidikan di Pesantren Tebuireng 3 dengan menyiapkan data calon santri dan wali santri. Ikuti tahapan berikut agar proses pendaftaran berjalan tertib.</p><h3>Lengkapi pendaftaran awal</h3><p>Isi nama wali, nomor WhatsApp, identitas calon santri, tanggal lahir, serta unit pendidikan yang dipilih.</p><h3>Ikuti tes seleksi</h3><p>Periksa informasi pelaksanaan tes dan ikuti rangkaian seleksi sesuai arahan panitia.</p><h3>Lihat hasil dan daftar ulang</h3><p>Periksa pengumuman hasil tes. Calon santri yang lulus dapat melengkapi dokumen dan bukti pembayaran saat daftar ulang.</p>",
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 2,
+      "judul": "Persyaratan & dokumen pendaftaran",
+      "periode": "2025/2026",
+      "jenis": "Persyaratan",
+      "isiHtml": "<p>Pastikan seluruh berkas foto dan dokumen kependudukan disiapkan dalam format gambar (JPG/PNG/WEBP) yang jelas dan terbaca sebelum melakukan pendaftaran ulang.</p><h3>Dokumen wali santri</h3><p>Foto KTP wali santri yang masih berlaku dan foto Kartu Keluarga (KK) terbaru.</p><h3>Dokumen calon santri</h3><p>Pas foto terbaru ukuran 3x4 berlatar polos, foto Akta Kelahiran, serta foto Ijazah atau Surat Keterangan Lulus pendidikan terakhir.</p>",
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 3,
+      "judul": "Jadwal dan pelaksanaan tes seleksi",
+      "periode": "2025/2026",
+      "jenis": "Pelaksanaan tes",
+      "isiHtml": "<p>Tes seleksi calon santri baru Pesantren Tebuireng 3 diselenggarakan secara terjadwal sesuai gelombang pendaftaran yang berlaku.</p><h3>Materi tes seleksi</h3><p>Materi ujian meliputi tes Membaca Al-Qur’an, Menulis Arab/Latin, Hafalan surat pendek, dan Pengetahuan dasar keislaman serta akademik.</p><h3>Pengumuman hasil</h3><p>Hasil tes diumumkan secara daring melalui halaman Hasil Ujian Tes setelah proses penilaian oleh panitia selesai.</p>",
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 4,
+      "judul": "Rincian biaya pendidikan",
+      "periode": "2025/2026",
+      "jenis": "Panduan pendaftaran",
+      "isiHtml": "<p>Berikut merupakan rincian biaya administrasi pendaftaran dan pendaftaran ulang santri baru Pesantren Tebuireng 3 periode 2025/2026.</p><h3>Biaya pendaftaran awal pesantren</h3><p>Nominal pembayaran awal sebesar Rp 1.000.000 sesuai ketentuan panitia penerimaan santri baru.</p><h3>Biaya pendaftaran ulang (reguler)</h3><p>Nominal administrasi pendaftaran ulang reguler sebesar Rp 2.000.000 yang dibayarkan setelah calon santri dinyatakan lulus tes seleksi.</p>",
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 5,
+      "judul": "Panduan pendaftaran ulang",
+      "periode": "2025/2026",
+      "jenis": "Daftar ulang",
+      "isiHtml": "<p>Calon santri yang dinyatakan lulus tes seleksi wajib melakukan pendaftaran ulang sesuai jadwal yang ditetapkan panitia.</p><h3>Unggah kelengkapan berkas</h3><p>Lengkapi formulir pendaftaran ulang dengan mengunggah foto KTP, KK, pas foto, akta kelahiran, ijazah terakhir, serta bukti transfer pembayaran.</p><h3>Verifikasi admin pembayaran</h3><p>Admin pembayaran akan memverifikasi nominal dan bukti transfer sebelum status pendaftaran ulang santri dinyatakan terkonfirmasi.</p>",
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    }
+  ],
+  "biaya": [
+    {
+      "id": 1,
+      "periode": "2025/2026",
+      "untuk": "Pesantren",
+      "nominal": 1000000,
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 2,
+      "periode": "2025/2026",
+      "untuk": "Pendaftaran ulang reguler",
+      "nominal": 2000000,
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 3,
+      "periode": "2024/2025",
+      "untuk": "Pesantren",
+      "nominal": 1000000,
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 4,
+      "periode": "2024/2025",
+      "untuk": "Pendaftaran ulang reguler",
+      "nominal": 2000000,
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    }
+  ],
+  "pendaftarAwal": [
+    {
+      "id": 1,
+      "namaWali": "Wali pendaftar 1",
+      "noWhatsapp": "081234567801",
+      "namaSantri": "Pendaftar 1",
+      "tanggalLahir": "2013-04-12",
+      "unitPendidikan": "SMP",
+      "periode": "2025/2026",
+      "pasFotoUrl": "/assets/images/santri-hall.jpg",
+      "pasFotoName": "pas-foto-1.jpg",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 2,
+      "namaWali": "Wali pendaftar 2",
+      "noWhatsapp": "081234567802",
+      "namaSantri": "Pendaftar 2",
+      "tanggalLahir": "2013-07-21",
+      "unitPendidikan": "SMP",
+      "periode": "2025/2026",
+      "pasFotoUrl": "/assets/images/santri-hall.jpg",
+      "pasFotoName": "pas-foto-2.jpg",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 3,
+      "namaWali": "Wali pendaftar 3",
+      "noWhatsapp": "081234567803",
+      "namaSantri": "Pendaftar 3",
+      "tanggalLahir": "2010-02-09",
+      "unitPendidikan": "SMA",
+      "periode": "2025/2026",
+      "pasFotoUrl": "/assets/images/santri-hall.jpg",
+      "pasFotoName": "pas-foto-3.jpg",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 4,
+      "namaWali": "Wali pendaftar 4",
+      "noWhatsapp": "081234567804",
+      "namaSantri": "Pendaftar 4",
+      "tanggalLahir": "2010-11-18",
+      "unitPendidikan": "MA",
+      "periode": "2025/2026",
+      "pasFotoUrl": "/assets/images/santri-hall.jpg",
+      "pasFotoName": "pas-foto-4.jpg",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    }
+  ],
+  "tesSeleksi": [
+    {
+      "id": 1,
+      "pendaftarId": 1,
+      "membaca": 100,
+      "menulis": 100,
+      "hafalan": 100,
+      "pengetahuan": 100,
+      "status": "Lulus dengan sempurna",
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 2,
+      "pendaftarId": 2,
+      "membaca": null,
+      "menulis": null,
+      "hafalan": null,
+      "pengetahuan": null,
+      "status": "Belum dinilai",
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 3,
+      "pendaftarId": 3,
+      "membaca": 85,
+      "menulis": 80,
+      "hafalan": 78,
+      "pengetahuan": 82,
+      "status": "Lulus tes",
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 4,
+      "pendaftarId": 4,
+      "membaca": 92,
+      "menulis": 90,
+      "hafalan": 94,
+      "pengetahuan": 91,
+      "status": "Lulus dengan sempurna",
+      "updatedAt": "2026-12-07T10:35:08.736Z"
+    }
+  ],
+  "pendaftaranUlang": [
+    {
+      "id": 5,
+      "pendaftarId": 5,
+      "namaWali": "Bapak Ahmad Wali",
+      "noWhatsapp": "085555555555",
+      "namaSantri": "Santri Uji",
+      "tanggalLahir": "2012-05-10",
+      "unitPendidikan": "SMP",
+      "periode": "2025/2026",
+      "ktpUrl": "/assets/images/santri-hall.jpg",
+      "ktpName": "Pilih berkas gambar",
+      "kkUrl": "/assets/images/santri-hall.jpg",
+      "kkName": "Pilih berkas gambar",
+      "pasFotoUrl": "/assets/images/santri-hall.jpg",
+      "pasFotoName": "Pilih berkas gambar",
+      "aktaUrl": "/assets/images/santri-hall.jpg",
+      "aktaName": "Pilih berkas gambar",
+      "ijazahUrl": "/assets/images/santri-hall.jpg",
+      "ijazahName": "Pilih berkas gambar",
+      "buktiPembayaranUrl": "/assets/images/santri-hall.jpg",
+      "buktiPembayaranName": "Pilih berkas gambar",
+      "statusPembayaran": "Menunggak",
+      "statusKonfirmasi": "Menunggu konfirmasi",
+      "createdAt": "2026-12-07T10:42:15.056Z"
+    },
+    {
+      "id": 1,
+      "pendaftarId": 1,
+      "namaWali": "Wali pendaftar 1",
+      "noWhatsapp": "081234567801",
+      "namaSantri": "Pendaftar 1",
+      "tanggalLahir": "2013-04-12",
+      "unitPendidikan": "SMP",
+      "periode": "2025/2026",
+      "ktpUrl": "/assets/images/santri-hall.jpg",
+      "ktpName": "ktp-wali-1.jpg",
+      "kkUrl": "/assets/images/santri-hall.jpg",
+      "kkName": "kk-wali-1.jpg",
+      "pasFotoUrl": "/assets/images/santri-hall.jpg",
+      "pasFotoName": "pas-foto-1.jpg",
+      "aktaUrl": "/assets/images/santri-hall.jpg",
+      "aktaName": "akta-1.jpg",
+      "ijazahUrl": "/assets/images/santri-hall.jpg",
+      "ijazahName": "ijazah-1.jpg",
+      "buktiPembayaranUrl": "/assets/images/santri-hall.jpg",
+      "buktiPembayaranName": "bukti-bayar-1.jpg",
+      "statusPembayaran": "Baru submit",
+      "statusKonfirmasi": "Menunggu konfirmasi",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 2,
+      "pendaftarId": 2,
+      "namaWali": "Wali pendaftar 2",
+      "noWhatsapp": "081234567802",
+      "namaSantri": "Pendaftar 2",
+      "tanggalLahir": "2013-07-21",
+      "unitPendidikan": "SMP",
+      "periode": "2025/2026",
+      "ktpUrl": "/assets/images/santri-hall.jpg",
+      "ktpName": "ktp-wali-2.jpg",
+      "kkUrl": "/assets/images/santri-hall.jpg",
+      "kkName": "kk-wali-2.jpg",
+      "pasFotoUrl": "/assets/images/santri-hall.jpg",
+      "pasFotoName": "pas-foto-2.jpg",
+      "aktaUrl": "/assets/images/santri-hall.jpg",
+      "aktaName": "akta-2.jpg",
+      "ijazahUrl": "/assets/images/santri-hall.jpg",
+      "ijazahName": "ijazah-2.jpg",
+      "buktiPembayaranUrl": "/assets/images/santri-hall.jpg",
+      "buktiPembayaranName": "bukti-bayar-2.jpg",
+      "statusPembayaran": "Menunggak",
+      "statusKonfirmasi": "Menunggu konfirmasi",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 3,
+      "pendaftarId": 3,
+      "namaWali": "Wali pendaftar 3",
+      "noWhatsapp": "081234567803",
+      "namaSantri": "Pendaftar 3",
+      "tanggalLahir": "2010-02-09",
+      "unitPendidikan": "SMA",
+      "periode": "2025/2026",
+      "ktpUrl": "/assets/images/santri-hall.jpg",
+      "ktpName": "ktp-wali-3.jpg",
+      "kkUrl": "/assets/images/santri-hall.jpg",
+      "kkName": "kk-wali-3.jpg",
+      "pasFotoUrl": "/assets/images/santri-hall.jpg",
+      "pasFotoName": "pas-foto-3.jpg",
+      "aktaUrl": "/assets/images/santri-hall.jpg",
+      "aktaName": "akta-3.jpg",
+      "ijazahUrl": "/assets/images/santri-hall.jpg",
+      "ijazahName": "ijazah-3.jpg",
+      "buktiPembayaranUrl": "/assets/images/santri-hall.jpg",
+      "buktiPembayaranName": "bukti-bayar-3.jpg",
+      "statusPembayaran": "Terkonfirmasi",
+      "statusKonfirmasi": "Dikonfirmasi",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 4,
+      "pendaftarId": 4,
+      "namaWali": "Wali pendaftar 4",
+      "noWhatsapp": "081234567804",
+      "namaSantri": "Pendaftar 4",
+      "tanggalLahir": "2010-11-18",
+      "unitPendidikan": "MA",
+      "periode": "2025/2026",
+      "ktpUrl": "/assets/images/santri-hall.jpg",
+      "ktpName": "ktp-wali-4.jpg",
+      "kkUrl": "/assets/images/santri-hall.jpg",
+      "kkName": "kk-wali-4.jpg",
+      "pasFotoUrl": "/assets/images/santri-hall.jpg",
+      "pasFotoName": "pas-foto-4.jpg",
+      "aktaUrl": "/assets/images/santri-hall.jpg",
+      "aktaName": "akta-4.jpg",
+      "ijazahUrl": "/assets/images/santri-hall.jpg",
+      "ijazahName": "ijazah-4.jpg",
+      "buktiPembayaranUrl": "/assets/images/santri-hall.jpg",
+      "buktiPembayaranName": "bukti-bayar-4.jpg",
+      "statusPembayaran": "Terkonfirmasi",
+      "statusKonfirmasi": "Dikonfirmasi",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    }
+  ],
+  "riwayatPembayaran": [
+    {
+      "id": 4,
+      "pendaftaranUlangId": 5,
+      "nominal": 1000000,
+      "tunggakan": 1000000,
+      "tanggalPembayaran": "7 Desember 2026",
+      "statusKonfirmasi": "Menunggak",
+      "buktiUrl": "/assets/images/santri-hall.jpg",
+      "buktiName": "Pilih berkas gambar",
+      "createdAt": "2026-12-07T10:43:15.544Z"
+    },
+    {
+      "id": 1,
+      "pendaftaranUlangId": 2,
+      "nominal": 1000000,
+      "tunggakan": 1000000,
+      "tanggalPembayaran": "12 Desember 2025",
+      "statusKonfirmasi": "Menunggak",
+      "buktiUrl": "/assets/images/santri-hall.jpg",
+      "buktiName": "bukti-bayar-2.jpg",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 2,
+      "pendaftaranUlangId": 3,
+      "nominal": 2000000,
+      "tunggakan": 0,
+      "tanggalPembayaran": "14 Desember 2025",
+      "statusKonfirmasi": "Terkonfirmasi",
+      "buktiUrl": "/assets/images/santri-hall.jpg",
+      "buktiName": "bukti-bayar-3.jpg",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    },
+    {
+      "id": 3,
+      "pendaftaranUlangId": 4,
+      "nominal": 2000000,
+      "tunggakan": 0,
+      "tanggalPembayaran": "15 Desember 2025",
+      "statusKonfirmasi": "Terkonfirmasi",
+      "buktiUrl": "/assets/images/santri-hall.jpg",
+      "buktiName": "bukti-bayar-4.jpg",
+      "createdAt": "2026-12-07T10:35:08.736Z"
+    }
+  ]
+}
